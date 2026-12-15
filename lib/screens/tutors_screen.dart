@@ -39,8 +39,7 @@ class _TutorsScreenState extends State<TutorsScreen> {
     return widget.tutors.where((t) {
       final matchesCode =
           _selectedCode == null || t.subjectCode == _selectedCode;
-      final matchesQuery =
-          q.isEmpty ||
+      final matchesQuery = q.isEmpty ||
           t.name.toLowerCase().contains(q) ||
           t.subjectName.toLowerCase().contains(q) ||
           t.subjectCode.toLowerCase().contains(q);

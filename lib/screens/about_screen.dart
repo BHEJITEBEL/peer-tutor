@@ -4,10 +4,9 @@ import 'package:flutter/material.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  // TODO(team): replace with your real names and matric numbers.
   static const _team = [
-    ('[Member 1 name]', '[Matric no.]'),
-    ('[Member 2 name]', '[Matric no.]'),
+    ('Imran Hakim bin Zaini', '2311057'),
+    ('Ashraf Mohammed Aman', '2325825'),
   ];
 
   @override

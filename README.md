@@ -73,5 +73,5 @@ lib/
 
 | Member | Matric no. | Built |
 |---|---|---|
-| [Member 1 name] | [Matric no.] | `Tutor` model + toJson/fromJson, `TutorStorage`, Tutors list screen, search, subject-code filter, `TutorCard`, bottom-nav shell |
-| [Member 2 name] | [Matric no.] | Tutor detail screen, Add/Edit form + validation, delete confirm dialog, About screen, E1 favourites |
+| Imran Hakim bin Zaini | 2311057 | `Tutor` model + toJson/fromJson, `TutorStorage`, Tutors list screen, search, subject-code filter, `TutorCard`, bottom-nav shell |
+| Ashraf Mohammed Aman | 2325825 | Tutor detail screen, Add/Edit form + validation, delete confirm dialog, About screen, E1 favourites |
