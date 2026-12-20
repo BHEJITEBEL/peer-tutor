@@ -93,40 +93,100 @@ class _TutorFormScreenState extends State<TutorFormScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(title: Text(_isEditing ? 'Edit Tutor' : 'Add Tutor')),
       body: Form(
         key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _field(_nameCtrl, 'Name *', validator: (v) => _required(v, 'Name')),
-            _field(
-              _codeCtrl,
-              'Subject code * (e.g. CSCI 4311)',
-              validator: _validateCode,
-            ),
-            _field(_subjectCtrl, 'Subject name'),
-            _field(
-              _rateCtrl,
-              'Rate per hour (RM) *',
-              validator: _validateRate,
-              keyboard: const TextInputType.numberWithOptions(decimal: true),
-            ),
-            _field(
-              _contactCtrl,
-              'Contact (phone or email) *',
-              validator: (v) => _required(v, 'Contact'),
-            ),
-            _field(_daysCtrl, 'Available days (e.g. Mon, Wed evening)'),
-            const SizedBox(height: 8),
-            FilledButton.icon(
-              onPressed: _save,
-              icon: const Icon(Icons.save),
-              label: const Text('Save'),
-            ),
-          ],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _isEditing
+                    ? 'Update the details below.'
+                    : 'Offer your help to other students.',
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Fields marked * are required.',
+                style:
+                    text.labelMedium?.copyWith(color: colors.onSurfaceVariant),
+              ),
+              const SizedBox(height: 20),
+              _sectionLabel('Tutor'),
+              _field(
+                _nameCtrl,
+                'Name *',
+                icon: Icons.person_outline_rounded,
+                validator: (v) => _required(v, 'Name'),
+              ),
+              const SizedBox(height: 8),
+              _sectionLabel('Subject'),
+              _field(
+                _codeCtrl,
+                'Subject code * (e.g. CSCI 4311)',
+                icon: Icons.tag_rounded,
+                validator: _validateCode,
+              ),
+              _field(
+                _subjectCtrl,
+                'Subject name',
+                icon: Icons.menu_book_outlined,
+              ),
+              _field(
+                _rateCtrl,
+                'Rate per hour (RM) *',
+                icon: Icons.payments_outlined,
+                validator: _validateRate,
+                keyboard: const TextInputType.numberWithOptions(decimal: true),
+              ),
+              const SizedBox(height: 8),
+              _sectionLabel('Contact & availability'),
+              _field(
+                _contactCtrl,
+                'Contact (phone or email) *',
+                icon: Icons.contact_phone_outlined,
+                validator: (v) => _required(v, 'Contact'),
+              ),
+              _field(
+                _daysCtrl,
+                'Available days (e.g. Mon, Wed evening)',
+                icon: Icons.calendar_month_outlined,
+              ),
+            ],
+          ),
         ),
+      ),
+      // Save stays visible at the bottom while the form scrolls.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton.icon(
+            onPressed: _save,
+            icon: const Icon(Icons.check_rounded),
+            label: const Text('Save'),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionLabel(String label) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 10),
+      child: Text(
+        label.toUpperCase(),
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: colors.primary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.1,
+            ),
       ),
     );
   }
@@ -134,6 +194,7 @@ class _TutorFormScreenState extends State<TutorFormScreen> {
   Widget _field(
     TextEditingController controller,
     String label, {
+    IconData? icon,
     String? Function(String?)? validator,
     TextInputType? keyboard,
   }) {
@@ -143,9 +204,10 @@ class _TutorFormScreenState extends State<TutorFormScreen> {
         controller: controller,
         validator: validator,
         keyboardType: keyboard,
+        textInputAction: TextInputAction.next,
         decoration: InputDecoration(
           labelText: label,
-          border: const OutlineInputBorder(),
+          prefixIcon: icon == null ? null : Icon(icon),
         ),
       ),
     );

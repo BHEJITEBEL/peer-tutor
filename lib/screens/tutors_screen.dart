@@ -59,22 +59,22 @@ class _TutorsScreenState extends State<TutorsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Peer Tutors')),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         tooltip: 'Add tutor',
         onPressed: widget.onAdd,
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.person_add_alt_1_rounded),
+        label: const Text('Add tutor'),
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             child: TextField(
               decoration: const InputDecoration(
                 hintText: 'Search name or subject...',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-                isDense: true,
+                prefixIcon: Icon(Icons.search_rounded),
               ),
+              textInputAction: TextInputAction.search,
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
@@ -82,7 +82,7 @@ class _TutorsScreenState extends State<TutorsScreen> {
             height: 48,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
                 _codeChip('All', null),
                 for (final code in codes) _codeChip(code, code),
@@ -91,9 +91,12 @@ class _TutorsScreenState extends State<TutorsScreen> {
           ),
           Expanded(
             child: visible.isEmpty
-                ? const Center(child: Text('No tutors match your search.'))
+                ? const _EmptyState(
+                    icon: Icons.search_off_rounded,
+                    message: 'No tutors match your search.',
+                  )
                 : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 80),
+                    padding: const EdgeInsets.only(top: 4, bottom: 96),
                     itemCount: visible.length,
                     itemBuilder: (context, i) => TutorCard(
                       tutor: visible[i],
@@ -115,6 +118,42 @@ class _TutorsScreenState extends State<TutorsScreen> {
         label: Text(label),
         selected: _selectedCode == code,
         onSelected: (_) => setState(() => _selectedCode = code),
+      ),
+    );
+  }
+}
+
+/// Friendly icon + message shown when the list is empty.
+class _EmptyState extends StatelessWidget {
+  const _EmptyState({required this.icon, required this.message});
+
+  final IconData icon;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 36,
+              backgroundColor: colors.surfaceContainerHigh,
+              child: Icon(icon, size: 36, color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+            ),
+          ],
+        ),
       ),
     );
   }
