@@ -90,7 +90,7 @@ Each member should record their own contribution. Upload each video as **Unliste
 
 | Member | Demonstration | Video link |
 |---|---|---|
-| Imran Hakim bin Zaini | Tutor list, detail, search/filter, reusable card and persistence | Add unlisted YouTube link |
+| Imran Hakim bin Zaini | Tutor list, detail, search/filter, reusable card and persistence | https://youtu.be/1ay8gMavqlA |
 | Ashraf Mohammed Aman | Add/edit form, validation, delete confirmation, swipe-to-delete + Undo and prototype extensions | Add unlisted YouTube link |
 
 The lecturer's guide requests approximately 15 minutes total for the group. Each video should begin with the member's name and a brief statement of the feature being demonstrated. Make sure the final video links work in an incognito browser window.
@@ -115,5 +115,4 @@ cd peer-tutor-board
 flutter pub get
 flutter run
 ```
-
 Do this only after the final changes have been committed and pushed. Do not commit `.git/`, `build/` or `.dart_tool/` contents as project files; retain the project's existing `.gitignore`.
