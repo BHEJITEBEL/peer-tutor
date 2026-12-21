@@ -1,77 +1,119 @@
-# TutorBoard: Peer Tutor Board
+# TutorBoard — CSCI 4311 Group Project
 
-CSCI 4311 Mobile Application Development · Group project · Topic #17 **Peer Tutor Board**
+**IIUM Peer-to-Peer Tutoring Platform** · Topic #17 · Flutter mobile application prototype
 
-A board where students who offer to tutor are listed with their subject code, rate and
-availability. Our twist: **filter the list by subject code**.
+TutorBoard helps IIUM students discover peers who can support them with specific courses. Students can search tutor listings, save tutors and request sessions. Students who offer peer tutoring can manage their listing, incoming requests and weekly availability.
+
+This is an academic prototype. Session requests, notifications and availability are stored locally with `shared_preferences`. There is no live authentication, payment processing, real-time chat or university backend.
 
 ## How to run
 
+From the project root (the folder containing `pubspec.yaml`):
+
 ```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+To test persistence, add or edit a tutor, stop the app completely, then run it again. Saved tutor records, demo sessions, availability and notifications are stored locally.
+
+## Features checklist
+
+### CSCI 4311 core specification
+
+- [x] **Four required screens:** tutor list, tutor details, add/edit tutor form and About screen.
+- [x] **Model class with 5+ fields:** `Tutor` includes the required tutor fields plus profile and teaching details.
+- [x] **Full CRUD:** create, view, edit and delete tutor records; delete from details uses a confirmation dialog.
+- [x] **Persistent data:** tutor records are serialized as JSON and saved using `shared_preferences`.
+- [x] **Search/filter:** search by tutor name, subject name, faculty or course code; filter by subject code.
+- [x] **Form validation:** name, subject code format, subject name, positive numeric rate and contact are validated.
+- [x] **Reusable custom widget:** `TutorCard` is reused on Home, Explore and Saved Tutors.
+
+### Required extension items
+
+- [x] **E4 — Swipe to delete + Undo SnackBar:** swipe a tutor record from Explore; use Undo to restore it.
+- [x] **E7 — Empty state:** useful empty states are shown when there are no tutor results, saved tutors, sessions, requests or availability slots.
+
+### Additional TutorBoard prototype features
+
+- [x] Student Home with upcoming sessions and subject categories.
+- [x] Student and Tutor navigation modes.
+- [x] Tutor profile details and editable tutor listing.
+- [x] Session request form with date, time, duration and estimated RM cost.
+- [x] Session lists with pending, confirmed, completed and cancelled states.
+- [x] Tutor dashboard and incoming session request actions (accept, decline, mark completed).
+- [x] Weekly availability slots can be added, marked unavailable and deleted.
+- [x] Notifications, mark-as-read and mark-all-as-read.
+- [x] Profile, Settings & Help and About screens.
+- [x] Current demo profile name: **mo AMan**.
+
+> The additional features are local prototype workflows. They simulate a peer-tutoring process and are not connected to real accounts or remote services.
+
+## Where to find key implementation
+
+| Coursework / feature | File |
+|---|---|
+| App entry and theme | `lib/main.dart`, `lib/app/app_theme.dart` |
+| Tutor model + JSON serialization | `lib/models/tutor.dart` |
+| Tutor persistence | `lib/services/tutor_storage.dart` |
+| Sample tutor data | `lib/data/sample_tutors.dart` |
+| Sample session data | `lib/data/sample_sessions.dart` |
+| List, search and subject filter | `lib/screens/tutors_screen.dart` |
+| Swipe-to-delete + Undo | `lib/screens/tutors_screen.dart` (`Dismissible` + `SnackBarAction`) |
+| Tutor details and delete confirmation | `lib/screens/tutor_detail_screen.dart` |
+| Add/edit form + validation | `lib/screens/tutor_form_screen.dart` |
+| Reusable card widget | `lib/widgets/tutor_card.dart` |
+| Bottom navigation + CRUD + persistence | `lib/screens/shell_screen.dart` |
+| Favourites | `lib/screens/favorites_screen.dart` |
+| Empty state widget | `lib/widgets/empty_state.dart` |
+| About and team | `lib/screens/about_screen.dart` |
+| Booking request form | `lib/screens/request_session_screen.dart` |
+| Sessions | `lib/screens/sessions_screen.dart` |
+| Tutor dashboard and requests | `lib/screens/tutor_dashboard_screen.dart`, `lib/screens/requests_screen.dart` |
+| Tutor availability | `lib/screens/availability_screen.dart` |
+| Notifications | `lib/screens/notifications_screen.dart` |
+
+## Contribution table
+
+| Member | Matric no. | Contribution |
+|---|---|---|
+| Imran Hakim bin Zaini | 2311057 | Tutor model and JSON serialization, local tutor storage, tutor listing, search/filter, reusable tutor card and navigation shell. |
+| Ashraf Mohammed Aman | 2325825 | Tutor details, add/edit form and validation, delete confirmation, About screen, favourites and expanded TutorBoard screens. |
+
+Please adjust this table if the final work distribution differs from the actual contributions.
+
+## Demo videos (YouTube — Unlisted)
+
+Each member should record their own contribution. Upload each video as **Unlisted**, not Private, then replace the pending entries below with the actual links.
+
+| Member | Demonstration | Video link |
+|---|---|---|
+| Imran Hakim bin Zaini | Tutor list, detail, search/filter, reusable card and persistence | Add unlisted YouTube link |
+| Ashraf Mohammed Aman | Add/edit form, validation, delete confirmation, swipe-to-delete + Undo and prototype extensions | Add unlisted YouTube link |
+
+The lecturer's guide requests approximately 15 minutes total for the group. Each video should begin with the member's name and a brief statement of the feature being demonstrated. Make sure the final video links work in an incognito browser window.
+
+## Submission checklist
+
+- [ ] Run `flutter pub get`, `flutter analyze` and `flutter test` successfully.
+- [ ] Test the Android build on a physical phone or emulator.
+- [ ] Demonstrate every core specification item and both required extension items.
+- [ ] Stop and restart the app to demonstrate persistence.
+- [ ] Add each member's unlisted YouTube link to this README.
+- [ ] Push the complete project and README to the GitHub repository.
+- [ ] Clone the repository into a fresh folder and run `flutter pub get` and `flutter run`.
+- [ ] Confirm the repository is public or the lecturer has collaborator access.
+- [ ] Submit only the GitHub repository URL on iTaleem and save the submission confirmation screenshot.
+
+## Fresh-clone verification
+
+```bash
+git clone https://github.com/BHEJITEBEL/peer-tutor-board.git
+cd peer-tutor-board
 flutter pub get
 flutter run
 ```
 
-Run on an Android emulator, iOS simulator or a phone (`flutter devices` lists them).
-
-To prove data survives a restart: add or edit a tutor, fully stop the app (`q` in the
-terminal, not hot reload), then `flutter run` again. Your changes are still there.
-
-Run the tests: `flutter test`
-
-## Features checklist
-
-### Core spec (all 7)
-
-- [x] **1. Four screens + navigation**: Tutors list, Tutor detail, Add/Edit form, About, in a bottom-nav shell (`NavigationBar` + `IndexedStack`) with `Navigator.push` to detail and form
-- [x] **2. Model class with 5+ fields**: `Tutor` has 8 fields; a `List<Tutor>` is held in state in `ShellScreen`
-- [x] **3. Full CRUD**: add (form), read (list + detail), update (edit form), delete (with confirm dialog)
-- [x] **4. Data survives a restart**: `TutorStorage` saves the list to `shared_preferences` as JSON after every change
-- [x] **5. Search / filter**: search field filters as you type + subject-code `ChoiceChip` filter (topic twist)
-- [x] **6. Form validation (4 rules)**: name required, subject code must be 4 letters + 4 digits, rate must be a number > 0, contact required
-- [x] **7. Custom widget reused**: `TutorCard` is used on the Tutors tab and the Favourites tab
-
-### Extension (2 members = 1 required)
-
-- [x] **E1 Favourite / pin items + "favourites only" view**: star on each card and on the detail screen; Favourites tab shows starred tutors only
-
-## Where to find things (viva guide)
-
-| "Show me where..." | File |
-|---|---|
-| the model class | `lib/models/tutor.dart` |
-| toJson / fromJson | `lib/models/tutor.dart` |
-| the item is saved / loaded | `lib/services/tutor_storage.dart`, called from `_loadTutors` and `_save` in `lib/screens/shell_screen.dart` |
-| the list is held in state | `_tutors` in `lib/screens/shell_screen.dart` |
-| add / update / delete happen | `_addTutor`, `_updateTutor`, `_deleteTutor` in `lib/screens/shell_screen.dart` |
-| the list is filtered | `_visibleTutors` in `lib/screens/tutors_screen.dart` |
-| validation happens | `_required`, `_validateCode`, `_validateRate` in `lib/screens/tutor_form_screen.dart` |
-| the delete confirm dialog | `_confirmDelete` in `lib/screens/tutor_detail_screen.dart` |
-| the custom widget | `lib/widgets/tutor_card.dart` |
-| navigation | `lib/screens/shell_screen.dart` (tabs, `_openDetail`, `_openAddForm`) |
-| sample data on first run | `lib/data/sample_tutors.dart` |
-
-## Project structure
-
-```
-lib/
-  main.dart                    app entry, theme
-  models/tutor.dart            Tutor model (8 fields, copyWith, toJson/fromJson)
-  data/sample_tutors.dart      starting data for the first run
-  services/tutor_storage.dart  shared_preferences save/load
-  widgets/tutor_card.dart      reusable TutorCard
-  screens/
-    shell_screen.dart          bottom tabs, owns the tutor list + CRUD
-    tutors_screen.dart         list + search + subject-code filter
-    favorites_screen.dart      E1: starred tutors only
-    tutor_detail_screen.dart   details, edit, delete
-    tutor_form_screen.dart     add/edit form with validation
-    about_screen.dart          app info + team
-```
-
-## Contribution table
-
-| Member | Matric no. | Built |
-|---|---|---|
-| Imran Hakim bin Zaini | 2311057 | `Tutor` model + toJson/fromJson, `TutorStorage`, Tutors list screen, search, subject-code filter, `TutorCard`, bottom-nav shell |
-| Ashraf Mohammed Aman | 2325825 | Tutor detail screen, Add/Edit form + validation, delete confirm dialog, About screen, E1 favourites |
+Do this only after the final changes have been committed and pushed. Do not commit `.git/`, `build/` or `.dart_tool/` contents as project files; retain the project's existing `.gitignore`.

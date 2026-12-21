@@ -1,13 +1,23 @@
-/// One student who offers to tutor a subject (the app's model class).
+/// A student tutor listing. The original assignment fields are retained and
+/// additional profile fields support the expanded TutorBoard prototype.
 class Tutor {
   final String id;
   final String name;
-  final String subjectCode; // e.g. 'CSCI 4311', used by the filter chips
+  final String subjectCode;
   final String subjectName;
-  final double ratePerHour; // RM per hour
-  final String contact; // phone or email
+  final double ratePerHour;
+  final String contact;
   final String availableDays;
-  final bool isFavorite; // Extension E1: true when the user stars this tutor
+  final bool isFavorite;
+  final String faculty;
+  final String year;
+  final String campus;
+  final String bio;
+  final String teachingMode;
+  final int experienceYears;
+  final bool isOwnListing;
+  final double rating;
+  final int reviewCount;
 
   const Tutor({
     required this.id,
@@ -18,21 +28,56 @@ class Tutor {
     required this.contact,
     required this.availableDays,
     this.isFavorite = false,
+    this.faculty = 'KICT',
+    this.year = 'Year 3',
+    this.campus = 'Gombak',
+    this.bio = '',
+    this.teachingMode = 'Both',
+    this.experienceYears = 1,
+    this.isOwnListing = false,
+    this.rating = 4.9,
+    this.reviewCount = 18,
   });
 
-  /// Make a copy with one difference (same idea as Course.copyWith in Week 5).
-  Tutor copyWith({bool? isFavorite}) => Tutor(
-        id: id,
-        name: name,
-        subjectCode: subjectCode,
-        subjectName: subjectName,
-        ratePerHour: ratePerHour,
-        contact: contact,
-        availableDays: availableDays,
-        isFavorite: isFavorite ?? this.isFavorite,
-      );
+  Tutor copyWith({
+    String? name,
+    String? subjectCode,
+    String? subjectName,
+    double? ratePerHour,
+    String? contact,
+    String? availableDays,
+    bool? isFavorite,
+    String? faculty,
+    String? year,
+    String? campus,
+    String? bio,
+    String? teachingMode,
+    int? experienceYears,
+    bool? isOwnListing,
+    double? rating,
+    int? reviewCount,
+  }) {
+    return Tutor(
+      id: id,
+      name: name ?? this.name,
+      subjectCode: subjectCode ?? this.subjectCode,
+      subjectName: subjectName ?? this.subjectName,
+      ratePerHour: ratePerHour ?? this.ratePerHour,
+      contact: contact ?? this.contact,
+      availableDays: availableDays ?? this.availableDays,
+      isFavorite: isFavorite ?? this.isFavorite,
+      faculty: faculty ?? this.faculty,
+      year: year ?? this.year,
+      campus: campus ?? this.campus,
+      bio: bio ?? this.bio,
+      teachingMode: teachingMode ?? this.teachingMode,
+      experienceYears: experienceYears ?? this.experienceYears,
+      isOwnListing: isOwnListing ?? this.isOwnListing,
+      rating: rating ?? this.rating,
+      reviewCount: reviewCount ?? this.reviewCount,
+    );
+  }
 
-  /// Object -> Map, so the list can be saved as JSON text.
   Map<String, dynamic> toJson() => {
         'id': id,
         'name': name,
@@ -42,17 +87,34 @@ class Tutor {
         'contact': contact,
         'availableDays': availableDays,
         'isFavorite': isFavorite,
+        'faculty': faculty,
+        'year': year,
+        'campus': campus,
+        'bio': bio,
+        'teachingMode': teachingMode,
+        'experienceYears': experienceYears,
+        'isOwnListing': isOwnListing,
+        'rating': rating,
+        'reviewCount': reviewCount,
       };
 
-  /// Map -> Object, used when loading the saved JSON text.
-  factory Tutor.fromJson(Map<String, dynamic> j) => Tutor(
-        id: j['id'],
-        name: j['name'],
-        subjectCode: j['subjectCode'],
-        subjectName: j['subjectName'] ?? '',
-        ratePerHour: (j['ratePerHour'] as num).toDouble(),
-        contact: j['contact'],
-        availableDays: j['availableDays'] ?? '',
-        isFavorite: j['isFavorite'] ?? false,
+  factory Tutor.fromJson(Map<String, dynamic> json) => Tutor(
+        id: (json['id'] ?? '').toString(),
+        name: (json['name'] ?? '').toString(),
+        subjectCode: (json['subjectCode'] ?? '').toString(),
+        subjectName: (json['subjectName'] ?? '').toString(),
+        ratePerHour: (json['ratePerHour'] as num?)?.toDouble() ?? 0,
+        contact: (json['contact'] ?? '').toString(),
+        availableDays: (json['availableDays'] ?? '').toString(),
+        isFavorite: json['isFavorite'] == true,
+        faculty: (json['faculty'] ?? 'KICT').toString(),
+        year: (json['year'] ?? 'Year 3').toString(),
+        campus: (json['campus'] ?? 'Gombak').toString(),
+        bio: (json['bio'] ?? '').toString(),
+        teachingMode: (json['teachingMode'] ?? 'Both').toString(),
+        experienceYears: (json['experienceYears'] as num?)?.toInt() ?? 1,
+        isOwnListing: json['isOwnListing'] == true,
+        rating: (json['rating'] as num?)?.toDouble() ?? 4.9,
+        reviewCount: (json['reviewCount'] as num?)?.toInt() ?? 18,
       );
 }
