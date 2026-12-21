@@ -1,0 +1,46 @@
+TUTORBOARD FINAL UI ALIGNMENT UPDATE — APPLY TO YOUR EXISTING FLUTTER PROJECT
+
+This update corrects the mismatch between the Android emulator screen and the
+approved Gemini prototype. It aligns the home screen, session card, tutor order,
+subject tiles and bottom navigation with the prototype while retaining the
+existing Flutter app structure and coursework features.
+
+1. Stop the running app (Ctrl+C in the terminal).
+2. Make a backup copy of your current tutor_board project folder.
+3. Extract this ZIP.
+4. Copy the lib folder from this ZIP into the root of your existing Flutter
+   project. Choose “Replace files in destination”.
+5. Copy the test folder into the project root (merge it if prompted).
+6. Replace the project-root README.md with the README.md in this ZIP.
+
+Do NOT replace or delete:
+- pubspec.yaml
+- android/
+- ios/
+- web/
+- windows/
+- .git/
+- .gitignore
+
+No new package dependency is required. The update retains the original
+shared_preferences tutor key and session key. It only migrates the known
+unchanged demo records (the default Aiman sample tutor/session) to the
+approved prototype's Hafiz Rahman / CSC 3102 sample. Other user-created tutors
+and sessions are retained.
+
+Then open PowerShell in the project root (the folder containing pubspec.yaml)
+and run these commands one at a time:
+
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+
+Select your Android emulator or connected phone in Android Studio.
+
+Important:
+- This is a local coursework prototype, not a production backend.
+- Session, availability and notification features use local demo data.
+- Payment processing, live authentication and real-time chat are not implemented.
+- Before submission, test CRUD, form validation, search/filter, persistence,
+  swipe-to-delete + Undo SnackBar and the empty state on your device.
